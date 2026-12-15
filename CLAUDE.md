@@ -24,6 +24,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 새 세션은 main에서 시작하므로, 사용자가 PR을 머지해야 다음 세션이 변경 내용을 볼 수 있다.
 - 일정(ROADMAP 날짜)이 바뀌어도 별도 PR을 만들지 않고, 그 세션의 ROADMAP 갱신에 함께 포함한다. PR 설명에는 일정 변경을 적지 않는다.
 
+### 두 컴퓨터 함께 쓰기 (그램·맥)
+- 작업을 시작하기 전에 항상 `git checkout main && git pull`부터 한다.
+- 작업을 끝내면 push까지 한다. push하지 않은 내용은 그 컴퓨터에만 남는다.
+- `blog-drafts`(저장소 밖)는 git에 없다. 맥의 `~/workspace/blog-drafts`가 원본이다.
+
 ### Git과 검증
 - main/master에 직접 commit하거나 push하지 않는다. 강제 push도 하지 않는다. (`.claude/hooks/guard-git.mjs`가 차단한다)
 - 커밋 전에 `npm run build`와 `npm run lint`를 모두 통과해야 한다. (Hook은 commit 직전에 build만 자동 실행한다. lint는 CI가 PR에서 검사한다)
